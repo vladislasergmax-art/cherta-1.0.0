@@ -1,3 +1,4 @@
+
 name: Build Cherta APK
 
 on:
@@ -10,20 +11,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Extract project
         run: unzip -q cherta-android-source-fixed.zip -d source
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
       - name: Build mobile app
         working-directory: source/grok-src
         run: |
@@ -31,11 +37,13 @@ jobs:
           npm run build:mobile
           npx cap add android
           npx cap sync android
+
       - name: Build APK
         working-directory: source/grok-src/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
